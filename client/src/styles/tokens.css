@@ -1,0 +1,12 @@
+:root {
+  --primary: #4c5d89;
+  --primary-dim: #40517c;
+  --surface: #f8f9fa;
+  --surface-low: #f1f4f6;
+  --surface-lowest: #ffffff;
+  --surface-high: #e3e9ec;
+  --on-surface: #2b3437;
+  --on-surface-variant: #586064;
+  --outline-variant: rgba(171, 179, 183, 0.2);
+  --error: #9f403d;
+}

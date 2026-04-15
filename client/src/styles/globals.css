@@ -1,0 +1,36 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.ghost-border {
+  border: 1px solid var(--outline-variant);
+}
+
+.editorial-shell {
+  @apply min-h-screen bg-surface text-on-surface;
+}
+
+.editorial-card {
+  @apply rounded-3xl bg-surface-lowest;
+}
+
+.editorial-input {
+  @apply w-full rounded-2xl bg-surface-lowest px-4 py-3 text-sm text-on-surface outline-none transition focus:ring-2 focus:ring-primary/15;
+  border: 1px solid rgba(171, 179, 183, 0.2);
+}
+
+.editorial-table-row {
+  @apply rounded-2xl bg-surface-lowest transition;
+}
