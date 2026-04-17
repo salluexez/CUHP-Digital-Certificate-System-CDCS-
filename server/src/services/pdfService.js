@@ -42,29 +42,29 @@ async function generateCertificatePdf({
     color: colors.surface,
   });
 
-  page.drawRectangle({
-    x: 72,
-    y: 72,
-    width: page.getWidth() - 144,
-    height: page.getHeight() - 144,
-    color: rgb(1, 1, 1),
-  });
+    page.drawRectangle({
+      x: 72,
+      y: 72,
+      width: page.getWidth() - 144,
+      height: page.getHeight() - 144,
+      color: rgb(1, 1, 1),
+    });
 
-  page.drawRectangle({
-    x: 72,
-    y: 72,
-    width: 14,
-    height: page.getHeight() - 144,
-    color: colors.highlight,
-  });
+    page.drawRectangle({
+      x: 72,
+      y: 72,
+      width: 14,
+      height: page.getHeight() - 144,
+      color: colors.highlight,
+    });
 
-  page.drawRectangle({
-    x: 86,
-    y: page.getHeight() - 140,
-    width: page.getWidth() - 172,
-    height: 10,
-    color: colors.primary,
-  });
+    page.drawRectangle({
+      x: 86,
+      y: page.getHeight() - 140,
+      width: page.getWidth() - 172,
+      height: 10,
+      color: colors.primary,
+    });
 
   drawCenteredText(page, "CENTRAL UNIVERSITY OF HIMACHAL PRADESH", 24, 728, boldFont, colors.primaryDim);
   drawCenteredText(page, "Digital Certificate of Participation", 34, 658, boldFont, colors.text);

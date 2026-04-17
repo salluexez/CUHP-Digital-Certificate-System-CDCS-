@@ -6,6 +6,7 @@ import { CuratedTable } from "../../components/data-display/CuratedTable";
 import { SectionHeader } from "../../components/data-display/SectionHeader";
 import { PrimaryButton, SecondaryButton } from "../../components/ui/Buttons";
 import { SelectInput, TextInput } from "../../components/ui/Inputs";
+import { TemplateSelector } from "../../components/certificates/TemplateSelector";
 
 const blankRecipient = {
   recipientName: "",
@@ -29,6 +30,7 @@ function downloadCsvTemplate() {
 export function GenerateCertificatesPage() {
   const [events, setEvents] = useState([]);
   const [selectedEventId, setSelectedEventId] = useState("");
+  const [selectedTemplate, setSelectedTemplate] = useState("modern");
   const [recipients, setRecipients] = useState([blankRecipient]);
   const [generated, setGenerated] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -90,6 +92,7 @@ export function GenerateCertificatesPage() {
       const certificates = await generateCertificates({
         eventId: selectedEventId,
         recipients,
+        templateType: selectedTemplate,
       });
       setGenerated(certificates);
       toast.success(`Generated ${certificates.length} certificate(s).`);
@@ -141,6 +144,11 @@ export function GenerateCertificatesPage() {
               </label>
             </div>
           </div>
+
+          <TemplateSelector
+            selectedTemplate={selectedTemplate}
+            onTemplateChange={setSelectedTemplate}
+          />
 
           <div className="editorial-card p-8">
             <div className="flex items-center justify-between">

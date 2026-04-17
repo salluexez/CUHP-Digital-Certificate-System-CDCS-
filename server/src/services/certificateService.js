@@ -22,7 +22,7 @@ function validateRecipient(recipient) {
   );
 }
 
-async function generateCertificates({ adminId, eventId, recipients }) {
+async function generateCertificates({ adminId, eventId, recipients, templateType = "modern" }) {
   const event = await Event.findById(eventId);
 
   if (!event) {
@@ -67,6 +67,7 @@ async function generateCertificates({ adminId, eventId, recipients }) {
       issueDate,
       qrImageBytes: qrBuffer,
       recipient,
+      templateType,
     });
 
     const qrAsset = await uploadToSupabase(
@@ -98,6 +99,7 @@ async function generateCertificates({ adminId, eventId, recipients }) {
       pdfPath: pdfAsset.path,
       pdfUrl: pdfAsset.url,
       generatedBy: adminId,
+      templateType,
     });
 
     generated.push(certificate);

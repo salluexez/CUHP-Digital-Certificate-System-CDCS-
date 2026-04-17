@@ -2,11 +2,16 @@ const { body, param, query } = require("express-validator");
 const Certificate = require("../models/Certificate");
 const { generateCertificates, buildDashboardSummary } = require("../services/certificateService");
 const { success } = require("../utils/apiResponse");
+const { getAllTemplates } = require("../constants/certificateTemplates");
 
 const generateCertificatesValidation = [
   body("eventId").isMongoId().withMessage("Valid event id is required."),
   body("recipients").isArray({ min: 1 }).withMessage("At least one recipient is required."),
   body("recipients.*.recipientName").notEmpty().withMessage("Recipient name is required."),
+  body("templateType")
+    .optional()
+    .isIn(["modern", "formal", "minimal", "professional", "vibrant"])
+    .withMessage("Valid template type is required."),
 ];
 
 const certificateQueryValidation = [
@@ -19,6 +24,7 @@ async function generate(req, res, next) {
       adminId: req.user._id,
       eventId: req.body.eventId,
       recipients: req.body.recipients,
+      templateType: req.body.templateType || "modern",
     });
 
     return success(res, 201, "Certificates generated.", { certificates });
@@ -131,6 +137,15 @@ async function dashboardSummary(_req, res, next) {
   }
 }
 
+async function getTemplates(_req, res, next) {
+  try {
+    const templates = getAllTemplates();
+    return success(res, 200, "Templates loaded.", { templates });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   generateCertificatesValidation,
   certificateQueryValidation,
@@ -140,4 +155,5 @@ module.exports = {
   getCertificatesByEvent,
   revokeCertificate,
   dashboardSummary,
+  getTemplates,
 };
